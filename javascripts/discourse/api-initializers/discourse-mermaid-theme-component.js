@@ -3,6 +3,8 @@ import { generateDiagram } from "../components/mermaid-diagram";
 import MermaidInline from "../components/mermaid-inline";
 import MermaidPreview from "../components/mermaid-preview";
 
+const MERMAID_FENCE = 'pre[data-code-wrap="mermaid" i]';
+
 function applyMermaid(mermaidPre, helper) {
   const mermaidSrc = mermaidPre.querySelector("code")?.textContent;
   if (!mermaidSrc) {
@@ -68,14 +70,14 @@ export default apiInitializer((api) => {
   if (api.decorateChatMessage) {
     api.decorateChatMessage((element, helper) => {
       element
-        .querySelectorAll("pre[data-code-wrap=mermaid]")
+        .querySelectorAll(MERMAID_FENCE)
         .forEach((mermaidPre) => applyMermaid(mermaidPre, helper));
     });
   }
 
   api.decorateCookedElement((element, helper) => {
     element
-      .querySelectorAll("pre[data-code-wrap=mermaid]")
+      .querySelectorAll(MERMAID_FENCE)
       .forEach((mermaidPre) => applyMermaid(mermaidPre, helper));
   });
 });

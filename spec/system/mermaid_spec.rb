@@ -58,6 +58,27 @@ describe "mermaid theme" do
       expect(rich).to have_css("pre code", text: "flowchart")
     end
 
+    it "keeps an uppercase Mermaid fence rendered after publishing" do
+      open_composer
+      composer.fill_title("A topic with a Mermaid diagram")
+      composer.toggle_rich_editor
+      composer.fill_content(<<~MARKDOWN)
+        Here is a diagram of the workflow.
+
+        ```MERMAID
+        flowchart
+        A --> B
+        ```
+      MARKDOWN
+      composer.toggle_rich_editor
+
+      expect(rich).to have_css("[data-language='mermaid'] .mermaid-diagram svg")
+
+      composer.submit
+
+      expect(page).to have_css("#post_1 .mermaid-wrapper .mermaid-diagram svg")
+    end
+
     it "shows a controlled error message for invalid syntax" do
       compose_mermaid("flowchart\nA -")
 
